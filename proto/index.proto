@@ -1,0 +1,18 @@
+syntax = "proto3";
+package store;
+option go_package = "me/internal/store/pb";
+
+// 一条索引记录
+message IndexEntry {
+    int64 seq = 1;
+    string id = 2;
+    int64 timestamp = 3;
+    bool deleted = 4;
+    string extra = 5;
+}
+
+// 整个索引文件
+message IndexFile {
+    int32 version = 1;
+    repeated IndexEntry entries = 2;
+}
