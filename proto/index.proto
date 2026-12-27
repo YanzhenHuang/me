@@ -6,13 +6,16 @@ option go_package = "me/internal/store/pb";
 message IndexEntry {
     int64 seq = 1;
     string id = 2;
-    int64 timestamp = 3;
-    bool deleted = 4;
-    string extra = 5;
+    string device_id = 3;
+    int64 timestamp = 4;
+    bool deleted = 5;
+    string extra = 6;
 }
 
 // 整个索引文件
 message IndexFile {
     int32 version = 1;
-    repeated IndexEntry entries = 2;
+    string file_ext = 2;
+    int64 created_at = 3;
+    repeated IndexEntry entries = 4;
 }

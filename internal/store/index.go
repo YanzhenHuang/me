@@ -77,7 +77,7 @@ func (this *Index) delete() error {
 	return err
 }
 
-// Index 是否存在并可读
+// Index 通过错误信息判定是否存在并可读
 func (this *Index) getReadErr() error {
 	_, err := os.Stat(this.path)
 	return err
